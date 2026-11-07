@@ -27,6 +27,7 @@ Cada integrante assumiu um papel principal, sem deixar de participar do restante
 - **Backend:** PHP, Laravel e MongoDB
 - **Frontend:** Vue 3, JavaScript, CSS, HTML e Chart.js
 - **Banco:** MongoDB no Docker
+- **Infraestrutura:** Docker Compose
 - **Testes:** Postman
 
 ## 🎯 Funcionalidades
@@ -60,48 +61,44 @@ Importe no Postman e confira a variável `baseUrl`. A variável `characterId` é
 
 ## ▶️ Como executar
 
-### 1. MongoDB no Docker
+Você só precisa do **Docker Desktop** instalado. Não é necessário ter PHP, Composer ou Node na máquina.
+
+Na raiz do projeto, execute:
 
 ```bash
-docker run -d --name mongodb-aplicacao -p 27017:27017 mongo:7
+docker compose up --build
 ```
 
-### 2. Backend
+O Docker Compose faz tudo:
 
-```bash
-cd backend
-cp .env.example .env
-composer install
-php artisan key:generate
-php artisan migrate
-php artisan serve
-```
+- baixa a imagem do MongoDB;
+- instala as dependências PHP/Composer do backend;
+- instala as dependências Node e gera o build do frontend;
+- sobe os três containers.
 
-No Windows, use `copy .env.example .env`.
+Depois acesse:
 
-O arquivo `backend/.env` deve ter:
+- Frontend: `http://localhost:5173`
+- API: `http://localhost:8000/api`
+- MongoDB: `localhost:27017`
 
-```env
-DB_CONNECTION=mongodb
-MONGODB_URI=mongodb://127.0.0.1:27017
-MONGODB_DATABASE=laravel
-```
-
-### 3. Importar os dados
+Para importar os dados, use o botão **Sincronizar com a API** no frontend ou execute:
 
 ```bash
 curl "http://localhost:8000/api/characters/sync?count=30"
 ```
 
-### 4. Frontend
+Para parar os containers:
 
 ```bash
-cd frontend
-npm install
-npm run dev
+docker compose down
 ```
 
-Acesse `http://localhost:5173`.
+Para parar e apagar também os dados do banco:
+
+```bash
+docker compose down -v
+```
 
 ## 🎨 Cores
 
