@@ -37,6 +37,10 @@ RUN composer install \
 # Código Laravel
 COPY . .
 
+# Script que gera a APP_KEY no start (nenhuma chave fica no repositório)
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
 # Preparação do Laravel
 RUN mkdir -p \
     storage/framework/cache/data \
@@ -55,8 +59,5 @@ EXPOSE 10000
 USER www-data
 
 # Inicialização
+ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["sh", "-c", "exec php artisan serve --host=0.0.0.0 --port=${PORT:-10000}"]
-
-EXPOSE 10000
-
-CMD ["sh", "-c", "php artisan serve --host=0.0.0.0 --port=${PORT:-10000}"]
