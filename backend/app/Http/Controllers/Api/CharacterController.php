@@ -7,6 +7,7 @@ use App\Models\Character;
 use App\Services\RickAndMortyService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Validation\Rule;
 use Throwable;
 
@@ -105,12 +106,12 @@ class CharacterController extends Controller
         return response()->json(['data' => $character->fresh()]);
     }
 
-    public function destroy(string $id): JsonResponse
+    public function destroy(string $id): Response
     {
         $character = Character::findOrFail($id);
         $character->delete();
 
-        return response()->json(['message' => 'Personagem removido com sucesso.']);
+        return response()->noContent();
     }
 
     public function sync(Request $request, RickAndMortyService $service): JsonResponse

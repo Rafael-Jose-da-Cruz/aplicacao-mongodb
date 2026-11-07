@@ -21,6 +21,9 @@ defineEmits(['confirmar', 'cancelar'])
 
     <input v-model="form.name" placeholder="Digite o nome" required />
     <input v-model="form.species" placeholder="Digite a espécie" required />
+    <input v-model="form.type" placeholder="Digite o tipo (opcional)" />
+    <input v-model="form.origin" placeholder="Digite a origem" />
+    <input v-model="form.location" placeholder="Digite a localização" />
     <input v-model="form.image" placeholder="Digite a URL da imagem" />
 
     <div class="form-selects">

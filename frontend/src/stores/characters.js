@@ -53,7 +53,7 @@ async function criar(personagem) {
 }
 
 async function atualizar(id, dados) {
-  const resposta = await apiService.patchCharacter(id, dados)
+  const resposta = await apiService.updateCharacter(id, dados)
   const atualizado = resposta.data.data || resposta.data
   const index = personagens.value.findIndex((personagem) => getId(personagem) === id)
 

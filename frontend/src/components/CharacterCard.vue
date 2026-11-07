@@ -32,6 +32,9 @@ function criarFormulario() {
   return {
     name: props.personagem.name || '',
     species: props.personagem.species || '',
+    type: props.personagem.type || '',
+    origin: props.personagem.origin || '',
+    location: props.personagem.location || '',
     image: props.personagem.image || '',
     gender: props.personagem.gender || 'unknown',
     status: props.personagem.status || 'unknown',

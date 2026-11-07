@@ -36,6 +36,9 @@ function criarPersonagemVazio() {
   return {
     name: '',
     species: '',
+    type: '',
+    origin: '',
+    location: '',
     status: 'Alive',
     gender: 'Male',
     image: '',
