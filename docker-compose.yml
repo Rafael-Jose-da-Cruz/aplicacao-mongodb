@@ -1,0 +1,50 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "8000:10000"
+    environment:
+      APP_NAME: "Catalogo Rick and Morty"
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: "base64:32XfmKi5CtvQvTj8vcCKSDqe7Pp66P8C6QezkXh1wjA="
+      APP_URL: "http://localhost:8000"
+      LOG_CHANNEL: stderr
+      DB_CONNECTION: mongodb
+      MONGODB_URI: "mongodb://mongo:27017"
+      MONGODB_DATABASE: laravel
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: "http://localhost:8000/api"
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  mongo_data:
